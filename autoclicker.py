@@ -132,7 +132,7 @@ class App:
         return ctk.CTkFrame(parent, fg_color=C["card"], corner_radius=12, border_width=1, border_color=C["line"], **kw)
 
     def lbl(self, parent, text, size=10, color=None, bold=True):
-        return ctk.CTkLabel(parent, text=text, font=self.f[size] if bold else self.fn, text_color=color or C["faint"])
+        return ctk.CTkLabel(parent, text=text, font=self.f[size] if bold else self.fn, text_color=color or C["faint"], height=20)
 
     def small_btn(self, parent, text, cmd, w=30, border=C["line"]):
         return ctk.CTkButton(parent, text=text, command=cmd, width=w, height=28, corner_radius=8, fg_color=C["tile"],
@@ -149,7 +149,7 @@ class App:
 
     def _build(self):
         m = ctk.CTkFrame(self.root, fg_color=C["bg"])
-        m.pack(fill="both", expand=True, padx=14, pady=12)
+        m.pack(fill="both", expand=True, padx=14, pady=(12, 14))
         self.main = m
         # header
         h = ctk.CTkFrame(m, fg_color="transparent")
@@ -226,13 +226,13 @@ class App:
 
     def _tile(self, parent, col, title, accent):
         fr = ctk.CTkFrame(parent, fg_color=C["tile"], corner_radius=10, border_width=1, border_color=C["line"],
-                          height=70)
+                          height=80)
         fr.grid(row=0, column=col, sticky="ew", padx=(0, 4) if col == 0 else (4, 0))
         fr.grid_propagate(False)
-        ctk.CTkFrame(fr, width=3, height=44, corner_radius=2, fg_color=accent).place(x=10, rely=0.5, anchor="w")
-        self.lbl(fr, title).place(x=22, y=8)
+        ctk.CTkFrame(fr, width=3, height=50, corner_radius=2, fg_color=accent).place(x=10, rely=0.5, anchor="w")
+        self.lbl(fr, title).place(x=22, y=6)
         v = ctk.CTkLabel(fr, text="0", font=self.f[26], text_color=C["text"])
-        v.place(x=22, y=24)
+        v.place(x=22, y=30)
         return v
 
     def _row(self, parent, title):
@@ -391,7 +391,7 @@ class App:
     def resize(self):
         self.root.update_idletasks()
         w = 420
-        h = self.main.winfo_reqheight() + 24
+        h = self.main.winfo_reqheight() + 30
         s = self.root._get_window_scaling() if hasattr(self.root, "_get_window_scaling") else 1.0
         self.root.geometry("%dx%d" % (w, int(h / s)))
 
