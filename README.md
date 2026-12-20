@@ -1,6 +1,6 @@
-# AutoClicker 2.0
+# AutoClicker 2.1
 
-Лёгкий автокликер для Windows с интерфейсом в стиле Windows 11 Fluent (Slate & Electric Blue).
+Лёгкий автокликер для Windows с компактным игровым HUD-интерфейсом с неоновыми акцентами (бирюзовый / фиолетовый).
 
 ![screenshot](docs/screenshot.png)
 
